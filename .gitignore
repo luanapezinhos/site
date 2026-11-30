@@ -1,0 +1,16 @@
+clientes*
+*.xlsx
+*.xls
+*.ods
+*.csv
+originais/
+*.psd
+.env
+.env.*
+*.pem
+*.key
+client_secret*.json
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
