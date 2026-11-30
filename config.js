@@ -5,5 +5,5 @@ window.CONFIG = {
   CLIENT_ID: '215271743302-sd3c8cm7b81a043ivocmcf7cnkdtn0cg.apps.googleusercontent.com',
 
   // ID da pasta "fotos" no Google Drive (já preenchido com a sua).
-  ROOT_FOLDER_ID: '1miVcAuBJdCyYGCV1tHMvCgd9-G3i8BGx'
+  ROOT_FOLDER_ID: '1zAKggQ49voepn7S6YkLcGzM_6tQ8ve55'
 };
