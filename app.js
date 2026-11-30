@@ -99,7 +99,7 @@ async function start() {
     if (e.status === 401) return logout();
     logout();
     say('#login-msg', (e.status === 403 || e.status === 404)
-      ? 'Esta conta não tem acesso à galeria. Peça à Luana para liberar o seu e-mail.'
+      ? 'Esta conta não tem acesso à galeria. Peça à Lu para liberar o seu e-mail.'
       : 'Erro ao carregar a galeria. Tente de novo em instantes.');
   }
 }

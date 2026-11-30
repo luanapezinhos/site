@@ -5,60 +5,161 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#14A59A">
-<title>Modelo de Pés · Lu pezinhos</title>
+<title>Lu pezinhos · Modelo de Pés</title>
+<meta name="description" content="Acervo exclusivo de fotos e vídeos de pés, calçados e meias. Conteúdo para maiores de 18 anos.">
+<meta property="og:title" content="Lu pezinhos · Acervo exclusivo">
+<meta property="og:description" content="Fotos e vídeos de pés, calçados e meias. +18.">
+<meta property="og:image" content="logo.jpg">
 <link rel="icon" href="logo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="landing.css">
 </head>
 <body>
 
-<section id="login" class="login">
-  <img src="logo.jpg" alt="Lu pezinhos" class="login-logo">
-  <h1>Galeria privada</h1>
-  <p>Entre com sua conta Google. Só quem a Luana liberou consegue ver as fotos e vídeos.</p>
-  <label class="age">
-    <input type="checkbox" id="age">
-    <span>Tenho 18 anos ou mais e sei que este conteúdo é destinado apenas a maiores de idade.</span>
-  </label>
-  <button id="btn-login" class="btn-main" disabled>Entrar com Google</button>
-  <p id="login-msg" class="msg" role="alert"></p>
+<div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <div class="gate-box">
+    <img src="logo.jpg" alt="Lu pezinhos">
+    <h2 id="gt">Conteúdo +18</h2>
+    <p>Este site é destinado apenas a maiores de 18 anos. Você tem 18 anos ou mais?</p>
+    <button id="gate-yes" class="btn">Sim, tenho 18+</button>
+    <a href="https://www.google.com">Não, sair</a>
+  </div>
+</div>
+<script>try{if(localStorage.getItem('age18')==='1')document.getElementById('gate').hidden=true}catch(e){}</script>
+
+<header class="top">
+  <a class="brand" href="#topo"><img src="logo-mark.png" alt=""><span>Lu pezinhos</span></a>
+  <nav><a href="#previa">Prévia</a><a href="#quem">Quem sou</a><a href="#acesso">Acesso</a><a href="#duvidas">Dúvidas</a></nav>
+  <a class="btn btn-sm wa" href="#">WhatsApp</a>
+</header>
+
+<section class="hero" id="topo">
+  <div class="wrap hero-in">
+    <div>
+      <span class="pill">+18 · Acervo exclusivo</span>
+      <h1>Pezinhos de verdade, <span class="grad">de uma garota do Sul</span></h1>
+      <p>Fotos e vídeos de pés, sandálias, tênis e meias. Sem rosto, feito com muito carinho e liberado só para quem eu aceito.</p>
+      <div class="cta-row"><a class="btn big wa" href="#">Quero acesso</a><a class="btn big btn-ghost" href="#previa">Ver prévia</a></div>
+      <ul class="mini"><li>Acesso privado</li><li>Sigilo total</li><li>Acervo que cresce</li></ul>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <img class="c1" src="img/p2.jpg" alt=""><img class="c2" src="img/p1.jpg" alt=""><img class="c3" src="img/p4.jpg" alt="">
+    </div>
+  </div>
 </section>
 
-<div id="app" hidden>
-  <header class="top">
-    <a class="brand" href="./" aria-label="Lu pezinhos, início">
-      <img src="logo-mark.png" alt="">
-      <span>Lu pezinhos</span>
-    </a>
-    <label class="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-      <input id="q" type="search" placeholder="Buscar fotos e vídeos" autocomplete="off">
-    </label>
-    <button id="btn-logout" class="btn-ghost">Sair</button>
-    <nav id="chips" class="chips" aria-label="Categorias"></nav>
-  </header>
-
-  <main>
-    <p id="status" class="status" role="status">Carregando galeria…</p>
-    <div id="grid" class="grid"></div>
-  </main>
-</div>
-
-<div id="lb" class="lb" hidden role="dialog" aria-modal="true" aria-label="Visualizador">
-  <div class="lb-bar">
-    <span id="lb-name"></span>
-    <button id="lb-dl" aria-label="Baixar"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></button>
-    <button id="lb-close" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<section class="band" id="contador" hidden>
+  <div class="wrap nums">
+    <div><b data-k="fotos">0</b><span>fotos no acervo</span></div>
+    <div><b data-k="videos">0</b><span>vídeos</span></div>
+    <div><b data-k="cats" data-to="9">9</b><span>categorias</span></div>
   </div>
-  <button id="lb-prev" class="lb-nav prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div id="lb-stage" class="lb-stage"></div>
-  <button id="lb-next" class="lb-nav next" aria-label="Próxima"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-</div>
+  <p class="upd" id="upd"></p>
+</section>
 
-<script src="config.js"></script>
-<script src="app.js"></script>
-<script src="https://accounts.google.com/gsi/client" async defer onload="initAuth()"></script>
+<section class="sec" id="previa">
+  <div class="wrap">
+    <h2 class="rv">Uma espiadinha</h2>
+    <p class="sub rv">Algumas fotos do acervo. O conteúdo completo fica na galeria privada.</p>
+    <div class="grid">
+      <figure class="rv"><img src="img/p1.jpg" alt="Tênis preto com meias brancas" loading="lazy"><figcaption>Tênis</figcaption></figure>
+      <figure class="rv"><img src="img/p2.jpg" alt="Tênis branco" loading="lazy"><figcaption>Tênis</figcaption></figure>
+      <figure class="rv"><img src="img/p3.jpg" alt="Meias brancas" loading="lazy"><figcaption>Meias</figcaption></figure>
+      <figure class="rv"><img src="img/p4.jpg" alt="Pés descalços" loading="lazy"><figcaption>Descalço</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="quem">
+  <div class="wrap about rv">
+    <img src="logo.jpg" alt="Lu pezinhos" class="logo">
+    <div>
+      <h2>Quem sou eu</h2>
+      <p>Oi, seja bem-vindo(a)! Eu sou a Lu, tenho 27 anos e sou natural de Santa Catarina. Sou loira, calço 37, estudante, uma típica garota do Sul.</p>
+      <p>Desde sempre meus amigos e amigas diziam que eu tenho os pés muito bonitos, eu recebia elogios e, para falar a verdade, eu também gosto dos meus pés. Gosto de cuidar, pintar as unhas e andar sempre com calçados bonitos.</p>
+      <p>Um dia, navegando pela internet, me deparei com meninas que vendem fotos dos pés, o famoso pack do pezinho. Eu não sabia que existia esse fetiche e fiquei surpresa com tanta gente que curte. Então pensei: por que não? Preparei este acervo com muito carinho para vocês aproveitarem.</p>
+      <p>Em breve vou postar mais fotos e vídeos e abrir um canal para a gente conversar, se conhecer melhor e quem sabe fazer lives de perguntas e respostas. O precinho é bem em conta e cabe no bolso de todo mundo. Divirtam-se! 💙</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec cta" id="contato">
+  <div class="wrap">
+    <h2 class="rv">Vamos conversar?</h2>
+    <p class="sub rv">Escolha como falar comigo.</p>
+    <div class="btns3 rv">
+      <a class="btn big wa" href="#">WhatsApp</a>
+      <a class="btn big" id="ig" href="#">Instagram</a>
+      <span class="btn big off">Comunidade <small>em breve</small></span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="acesso">
+  <div class="wrap">
+    <h2 class="rv">Escolha seu acesso</h2>
+    <p class="sub rv">Tudo liberado direto na galeria privada, no celular ou no computador.</p>
+    <div class="cards2">
+      <article class="card hot rv">
+        <span class="tag">Disponível</span>
+        <h3>Acesso Total</h3>
+        <p class="price" id="preco"></p>
+        <p>Acesso completo a todas as mídias do acervo, com visualização em tela cheia e download.</p>
+        <ul class="cats"><li>Chinelos</li><li>Dedos</li><li>Descalço</li><li>Meias</li><li>Podolatria</li><li>Sapatilhas</li><li>Sapatos</li><li>Solas</li><li>Tênis</li></ul>
+        <a class="btn wa" href="#">Quero o Acesso Total</a>
+      </article>
+      <article class="card off rv">
+        <span class="tag">Em breve</span>
+        <h3>Shop</h3>
+        <p>Produtos pensados para o seu gosto. Fique de olho!</p>
+        <span class="btn off">Em breve</span>
+      </article>
+    </div>
+    <ol class="steps rv">
+      <li><b>1</b>Chame no WhatsApp</li>
+      <li><b>2</b>Combine o plano e pague</li>
+      <li><b>3</b>Receba o acesso com seu e-mail Google</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <h2 class="rv">Sigilo e segurança</h2>
+    <div class="feat rv">
+      <div><h3>Anonimato</h3><p>Suas informações são mantidas em sigilo e anonimato.</p></div>
+      <div><h3>Acesso privado</h3><p>A galeria é protegida por login e liberada só para quem comprou.</p></div>
+      <div><h3>Compra segura</h3><p>Pagamento por meios conhecidos, como Pix e cartão.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="duvidas">
+  <div class="wrap faq">
+    <h2 class="rv">Dúvidas frequentes</h2>
+    <details><summary>O que está incluído no Acesso Total?</summary><p>Todas as fotos e vídeos da galeria, em todas as categorias, e as novidades que eu for postando.</p></details>
+    <details><summary>Como recebo o acesso?</summary><p>Depois da confirmação do pagamento, libero o seu e-mail Google. Você entra na galeria com essa conta.</p></details>
+    <details><summary>Preciso ter conta Google?</summary><p>Sim, o login é feito com uma conta Google (Gmail).</p></details>
+    <details><summary>Aparece rosto nas fotos?</summary><p>Não. O acervo mostra apenas pés, pernas e calçados.</p></details>
+    <details><summary>Posso baixar as fotos?</summary><p>Sim, cada mídia tem o botão de download. O conteúdo é de uso pessoal e não pode ser repassado.</p></details>
+    <details><summary>Quais as formas de pagamento?</summary><p>Combinamos pelo WhatsApp. Confira as opções disponíveis no rodapé.</p></details>
+    <details><summary>É só para maiores de 18?</summary><p>Sim. O site e o acervo são destinados exclusivamente a maiores de 18 anos.</p></details>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="logo-mark.png" alt="Lu pezinhos">
+    <div class="pay" aria-label="Formas de pagamento"><span>Pix</span><span>Cartão</span><span>PagSeguro</span></div>
+    <nav><a href="galeria.html">Já tenho acesso</a><a href="#duvidas">Dúvidas</a><a class="wa" href="#">Contato</a></nav>
+    <p>Conteúdo exclusivo para maiores de 18 anos. © 2026 Lu pezinhos. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<a class="fab wa" aria-label="Falar no WhatsApp" href="#"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.7A8 8 0 1 1 21 12z"/></svg></a>
+
+<script src="landing.js"></script>
 </body>
 </html>
