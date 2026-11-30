@@ -14,3 +14,4 @@ client_secret*.json
 *.tmp
 .DS_Store
 Thumbs.db
+*BKP*
