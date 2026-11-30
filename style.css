@@ -20,6 +20,9 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .btn-main:disabled{opacity:.5;cursor:wait}
 .msg{color:#b3261e!important;min-height:1.5em}
 
+.age{display:flex;align-items:flex-start;gap:10px;max-width:34ch;text-align:left;font-size:.9rem;line-height:1.4;color:#3d6668;cursor:pointer}
+.age input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:var(--teal);cursor:pointer}
+
 /* Header */
 .top{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px 12px;padding:10px 14px 0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--teal);font-weight:600;font-size:1.05rem}

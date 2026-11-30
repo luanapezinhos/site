@@ -22,7 +22,7 @@ function initAuth() {
       start();
     }
   });
-  $('#btn-login').disabled = false;
+  authReady = true; syncLogin();
   try {
     const s = JSON.parse(sessionStorage.getItem('tk') || 'null');
     if (s && s.e > Date.now()) { token = s.t; start(); }
@@ -39,6 +39,15 @@ function logout() {
   $('#app').hidden = true; $('#login').hidden = false;
 }
 const say = (sel, t) => { $(sel).textContent = t; };
+
+/* Aviso 18+: o botão só habilita com o aceite marcado */
+let authReady = false;
+const syncLogin = () => { $('#btn-login').disabled = !(authReady && $('#age').checked); };
+try { $('#age').checked = localStorage.getItem('age18') === '1'; } catch (_) {}
+$('#age').onchange = () => {
+  try { localStorage.setItem('age18', $('#age').checked ? '1' : '0'); } catch (_) {}
+  syncLogin();
+};
 
 $('#btn-login').onclick = () => tokenClient.requestAccessToken({ prompt: 'select_account' });
 $('#btn-logout').onclick = logout;
@@ -69,6 +78,7 @@ async function start() {
       q: `'${ROOT_FOLDER_ID}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`,
       fields: 'nextPageToken,files(id,name)', orderBy: 'name', pageSize: 100
     });
+    if (!folders.length) { const e = new Error('sem acesso'); e.status = 403; throw e; }
     const byId = new Map();
     await Promise.all(folders.map(async f => {
       const files = await listAll({
